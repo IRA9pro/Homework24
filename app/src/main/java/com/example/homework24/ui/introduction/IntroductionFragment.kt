@@ -16,12 +16,14 @@ class IntroductionFragment : Fragment() {
 
     private lateinit var binding: FragmentIntroductionBinding
     private lateinit var adapter: IntroductionAdapter
+    private lateinit var pref: Pref
 
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        pref = Pref(requireContext())
         binding = FragmentIntroductionBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -54,6 +56,7 @@ class IntroductionFragment : Fragment() {
     }
 
     private fun onClickStart() {
+        pref.setIntroShown()
         findNavController().navigate(
             R.id.action_introductionFragment_to_mainFragment,
             null,

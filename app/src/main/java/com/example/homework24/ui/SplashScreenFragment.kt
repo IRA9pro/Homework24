@@ -32,7 +32,6 @@ class SplashScreenFragment : Fragment() {
             if (pref.isIntroShown())
                 navController.navigate(R.id.action_splashScreenFragment_to_mainFragment)
             else {
-                pref.setIntroShown()
                 navController.navigate(R.id.action_splashScreenFragment_to_introductionFragment)
             }
         }, 1500)
